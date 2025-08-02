@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TWIN SNAP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>TWIN SNAP</h1>
+  <div class="info-panel">
+    <div id="move-counter">Moves: 0</div>
+    <div id="timer">Time: 0s</div>
+    <button id="restart-btn">Restart Game</button>
+  </div>
+  <div class="info-panel players-panel">
+    <div id="player1" class="player active">Player 1: 0 pairs</div>
+    <div id="player2" class="player">Player 2: 0 pairs</div>
+  </div>
+
+  <div id="win-message" class="win-message"></div>
+
+  <div id="game-board" class="game-board"></div>
+
+  <div id="win-modal" class="modal hidden">
+    <div class="modal-content">
+      <p id="win-stats"></p>
+      <button id="play-again-btn">Play Again</button>
+    </div>
+  </div>
+
+  <audio id="flip-sound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+  <audio id="match-sound" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

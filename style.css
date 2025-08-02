@@ -1,0 +1,237 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #00111a, #003366);
+  color: beige;
+  text-align: center;
+  margin: 0;
+  padding: 2rem;
+  user-select: none;
+  background-color: #000;
+}
+h1 {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  color: #a3c9f1;
+  text-shadow:
+    0 0 8px #2e7eff,
+    0 0 15px #0a52d0,
+    0 0 20px #51a7ff;
+}
+.info-panel {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #d7d0b3;
+  text-shadow: 0 0 4px #0a52d0;
+}
+.players-panel {
+  margin-top: 0.5rem;
+}
+.player {
+  padding: 0.75rem 1.5rem;
+  border-radius: 20px;
+  background: #000a14;
+  min-width: 160px;
+  transition: opacity 0.3s ease;
+  opacity: 0.7;
+  box-shadow:
+    0 0 6px #0a52d0,
+    inset 0 0 8px #003366;
+  color: beige;
+  user-select: none;
+}
+.player.active {
+  opacity: 1;
+  box-shadow:
+    0 0 20px 4px #3f8cff,
+    inset 0 0 15px #1a3a8f;
+  font-weight: 900;
+  color: #dbe9ff;
+}
+#restart-btn {
+  background: linear-gradient(135deg, #0a52d0, #2962ff);
+  border: none;
+  border-radius: 20px;
+  color: beige;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  box-shadow:
+    0 5px 15px #2962ff;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+#restart-btn:hover {
+  background: linear-gradient(135deg, #2962ff, #0a52d0);
+  box-shadow:
+    0 0 25px 5px #4a8bff;
+}
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 140px);
+  grid-gap: 20px;
+  justify-content: center;
+  margin: 1.5rem auto 0;
+}
+.card {
+  perspective: 1200px;
+  width: 140px;
+  height: 140px;
+  cursor: pointer;
+  border-radius: 18px;
+  box-shadow:
+    0 0 8px #003366,
+    inset 0 0 12px #002244;
+  background: transparent;
+  position: relative;
+  user-select: none;
+  transition: box-shadow 0.3s ease;
+}
+.card:hover:not(.flipped):not(.matched) {
+  box-shadow:
+    0 0 15px #1e90ff,
+    inset 0 0 18px #004c99;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 18px;
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 15px rgba(255 255 255 / 0.1);
+}
+.card-front {
+  background: beige;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 15px #f9f3e7,
+    0 0 15px #c5b89e;
+  transform: rotateY(180deg);
+}
+.card-front img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 3px #0a52d0);
+}
+.card-back {
+  background: linear-gradient(135deg, #001520, #004080);
+  box-shadow:
+    inset 0 0 25px #0a3c71,
+    0 0 12px #1e4db7;
+}
+.card.matched {
+  cursor: default;
+  box-shadow:
+    0 0 30px 5px #3f8cff,
+    inset 0 0 20px #1a3a8f;
+  border: 2px solid #3f8cff;
+  transition: box-shadow 0.5s ease;
+}
+.win-message {
+  font-size: 1.9rem;
+  margin-top: 1rem;
+  font-weight: 700;
+  text-shadow:
+    0 0 8px #1c56c8,
+    0 0 16px #51a7ff;
+  color: #c9d6ff;
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 15, 40, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-content {
+  background: linear-gradient(135deg, #001520, #004080);
+  padding: 2rem 3rem;
+  border-radius: 25px;
+  box-shadow:
+    0 0 35px #1a3f8a,
+    inset 0 0 20px #002e72;
+  color: beige;
+  max-width: 420px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+#play-again-btn {
+  margin-top: 1.8rem;
+  padding: 0.85rem 2.5rem;
+  background: linear-gradient(135deg, #2962ff, #0a52d0);
+  border: none;
+  border-radius: 25px;
+  color: beige;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 6px 20px #0a52d0;
+  transition: background 0.3s ease;
+  user-select: none;
+}
+#play-again-btn:hover {
+  background: linear-gradient(135deg, #0a52d0, #2962ff);
+  box-shadow:
+    0 0 30px 8px #4a8bff;
+}
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.4rem;
+  }
+  .info-panel {
+    flex-direction: column;
+    font-size: 1.15rem;
+    gap: 0.9rem;
+  }
+  .players-panel {
+    flex-direction: column;
+  }
+  .game-board {
+    grid-template-columns: repeat(4, 90px);
+    grid-gap: 14px;
+  }
+  .card {
+    width: 90px;
+    height: 90px;
+  }
+  .card-front img {
+    width: 70%;
+    height: 70%;
+  }
+  .player {
+    min-width: auto;
+    padding: 0.6rem 1.1rem;
+  }
+  #restart-btn, #play-again-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+  }
+}
